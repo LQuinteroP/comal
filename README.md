@@ -2,6 +2,10 @@
 
 Proyecto de Ingeniería de Requerimientos (3NV30, UPIICSA IPN). HTML, CSS y JavaScript sin frameworks.
 
+- **Sitio publicado:** https://comal-smash-12685.netlify.app
+- **Repositorio:** https://github.com/LQuinteroP/comal
+- **Documento de requerimientos:** [`Requerimientos-COMAL.docx`](Requerimientos-COMAL.docx)
+
 ## Cómo abrirlo
 
 - Doble clic en `index.html`, o bien

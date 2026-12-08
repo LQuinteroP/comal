@@ -4,3 +4,6 @@ node_modules/
 *.zip
 ~$*
 Thumbs.db
+
+# Guion de la presentación (solo local)
+Guion-presentacion-COMAL.pdf

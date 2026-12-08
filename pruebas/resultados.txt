@@ -1,0 +1,117 @@
+
+# 0. Arranque limpio
+  PASS la página usa la base compartida
+  PASS datos de ejemplo: 4 usuarios, 21 productos, 3 sucursales, 4 cupones
+  PASS hay pedidos de ejemplo
+  PASS GET /api/db responde 200 con datos
+  PASS consulta con la misma versión responde "same" (sin descargar todo)
+
+# 1. Cuentas entre dispositivos
+  PASS registro en celular A inicia sesión ahí
+  PASS la cuenta nueva aparece en celular B
+  PASS la sesión NO se comparte: B sigue sin sesión
+  PASS B no puede registrar el mismo correo
+  PASS B puede iniciar sesión con la cuenta creada en A (contraseña compartida)
+  PASS contraseña incorrecta se rechaza
+  PASS bloqueo por 5 intentos fallidos llega a A
+  PASS A también ve la cuenta bloqueada
+  PASS tras desbloquear, A inicia sesión
+
+# 2. Pedidos y pagos
+  PASS pedido en efectivo queda pagado/confirmado
+  PASS el pedido de A aparece en el panel de admin (texto en pantalla)
+    (llegó al admin en 13 ms después de abrir)
+  PASS pago con tarjeta aprobada
+  PASS tarjeta rechazada deja el pedido pendiente de pago
+  PASS tres rechazos cancelan el pedido
+  PASS el pedido cancelado por rechazos se ve cancelado en admin
+  PASS el admin ve token y últimos 4, nunca el número completo
+  PASS validación de tarjeta inválida marca los 4 campos
+  PASS no se puede pedir con carrito vacío
+  PASS sin sesión no se puede pedir
+  PASS el carrito NO se comparte entre dispositivos
+
+# 3. Cupones
+  PASS BIENVENIDA aplica $50 en primer pedido
+  PASS BIENVENIDA respeta el mínimo de $200
+  PASS cupones sin distinguir mayúsculas (comal20)
+  PASS COMAL20 respeta el tope de $120
+  PASS ENVIOGRATIS no aplica en recoger en sucursal
+  PASS ENVIOGRATIS sí aplica a domicilio
+  PASS VERANO25 vencido se rechaza
+  PASS cupón inexistente se rechaza
+  PASS el pedido guarda el descuento de BIENVENIDA
+  PASS BIENVENIDA ya no aplica en el segundo pedido
+  PASS cupón creado por el admin llega a otro celular
+  PASS pausar el cupón desde admin lo desactiva en el celular
+
+# 4. Estados del pedido entre cliente, sucursal, repartidor y admin
+  PASS la cocina ve el pedido nuevo en su tablero
+  PASS sucursal → en_preparacion: el cliente lo ve sin recargar (624 ms)
+  PASS sucursal → listo: el cliente lo ve sin recargar (1902 ms)
+  PASS sucursal → en_camino: el cliente lo ve sin recargar (1259 ms)
+  PASS repartidor → entregado: el cliente lo ve sin recargar (1901 ms)
+  PASS no se puede regresar un pedido entregado a preparación
+  PASS el admin ve el historial completo del pedido
+  PASS B recibe los correos de confirmación y "en camino" aunque los generó otro dispositivo
+  PASS calificación del cliente llega al admin
+  PASS no se puede calificar un pedido que no se ha entregado
+  PASS cancelación del cliente llega a la sucursal
+  PASS cancelar un pedido pagado con tarjeta lo marca reembolsado
+  PASS ya en preparación, el cliente no puede cancelar
+
+# 5. Cambios del admin llegan a los clientes
+  PASS cambio de precio llega al celular
+  PASS el menú en pantalla muestra el precio nuevo
+  PASS producto agotado por el admin impide pedirlo
+  PASS sucursal pausada por el admin no recibe pedidos
+
+# 6. Muchos dispositivos al mismo tiempo
+  PASS 8 registros desde 8 dispositivos: ninguno se pierde
+  PASS 24 pedidos simultáneos (8 celulares × 3): todos en el servidor
+  PASS todos quedaron pagados en el servidor
+  PASS no hay pedidos duplicados
+  PASS el admin ve los 24 pedidos
+  PASS preparaciones y cancelaciones simultáneas: cada pedido termina en un estado válido
+  PASS el historial de cada pedido coincide con su estado
+
+# 7. Conflicto: dos dispositivos cambian el mismo pedido
+  PASS gana el primer cambio (cancelado): el cambio viejo de la sucursal se rechaza
+  PASS la sucursal se corrige sola y ve el pedido cancelado
+  PASS la sucursal recibe el aviso de conflicto
+  PASS API: cambio con versión vieja devuelve conflicto y no se aplica
+  PASS API: crear un pedido con un id que ya existe se rechaza
+
+# 8. Sin conexión y reconexión
+  PASS sin conexión, A conserva lo último que tenía y la página no truena
+  PASS al reconectar, A recibe el cambio solo
+
+# 9. Tiempo agotado, borrar cuenta y restablecer
+  PASS pedido sin pagar por 15 min se cancela y se ve en todos
+  PASS cuenta eliminada (ARCO) desaparece en el admin
+  PASS sus pedidos quedan anónimos para el admin
+  PASS restablecer desde un dispositivo regresa la base a los datos de ejemplo
+  PASS tras restablecer, la sesión de una cuenta borrada se cierra
+
+# 10. API: entradas malas
+  PASS JSON inválido → 400
+  PASS operación desconocida → 400
+  PASS método no permitido (PUT) → 405
+  PASS cuerpo demasiado grande → 413
+  PASS colecciones desconocidas y elementos sin id se ignoran
+  PASS "init" no puede sobrescribir una base que ya existe
+
+# 11. Todas las páginas cargan sin errores, en celular y por rol
+  PASS visitante: 9 páginas sin errores de JavaScript y con contenido
+  PASS cliente: 9 páginas sin errores de JavaScript y con contenido
+  PASS sucursal: 9 páginas sin errores de JavaScript y con contenido
+  PASS admin: 9 páginas sin errores de JavaScript y con contenido
+
+# 12. Modo local (sin internet, node servidor.mjs)
+  PASS en local no hay base compartida y el sitio funciona igual
+  PASS en local se puede pedir y pagar
+  PASS en local, otra pestaña del mismo navegador ve el pedido
+
+================================
+TOTAL: 86 pruebas · 86 pasaron · 0 fallaron
+Errores de JavaScript en páginas: ninguno

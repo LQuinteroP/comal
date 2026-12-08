@@ -1,0 +1,13 @@
+{
+  "name": "comal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "COMAL · Plataforma e-commerce de hamburguesas. Proyecto de Ingeniería de Requerimientos (3NV30, UPIICSA IPN).",
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  }
+}

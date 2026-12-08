@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comal · Smash burgers a domicilio en Roma, Narvarte y Coyoacán</title>
+<meta name="description" content="Hamburguesas aplastadas en el comal. Pide en línea, personaliza tu hamburguesa y recíbela en casa o pasa por ella a la sucursal.">
+<meta name="theme-color" content="#F2EBDF">
+<meta property="og:title" content="Comal · Smash burgers en la Ciudad de México">
+<meta property="og:description" content="Pide en línea: domicilio o recoger en sucursal. Paga con tarjeta o en efectivo.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="page-home">
+<div id="site-header"></div>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero" data-enter>
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <p class="eyebrow">Smash burgers · Ciudad de México</p>
+        <h1 class="hero__title">Hamburguesas aplastadas en el comal, <em>en tu puerta en 35&nbsp;minutos.</em></h1>
+        <p class="lead">Carne de res molida cada mañana y aplastada a 230&nbsp;°C hasta que hace costra. Pide a domicilio en Roma, Narvarte o Coyoacán, o pasa por ella a la sucursal.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary btn--lg" href="#menu">Ver el menú</a>
+          <button class="btn btn--ghost btn--lg" data-build="clasica">Arma tu hamburguesa</button>
+        </div>
+        <dl class="facts">
+          <div><dt>Desde</dt><dd>$109</dd></div>
+          <div><dt>Envío</dt><dd>$29</dd></div>
+          <div><dt>Pago</dt><dd>Tarjeta o efectivo</dd></div>
+        </dl>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="comal">
+          <svg class="comal__ring" viewBox="0 0 400 400"><defs><path id="ring" d="M200 200 m-178 0 a178 178 0 1 1 356 0 a178 178 0 1 1 -356 0"/></defs>
+            <text><textPath href="#ring">SMASH AL COMAL · HECHO AL MOMENTO · ROMA · NARVARTE · COYOACÁN · </textPath></text></svg>
+          <div class="comal__plate"></div>
+          <div class="comal__burger" data-hero-burger></div>
+          <div class="sticker"><span>La Comal</span><b>$149</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cupones -->
+  <section class="band band--chile" id="promos" aria-labelledby="promos-t">
+    <div class="wrap band__in">
+      <div class="band__head">
+        <h2 id="promos-t" class="h2">Cupones de esta semana</h2>
+        <p class="band__sub">Escríbelos al revisar tu pedido. Uno por pedido.</p>
+      </div>
+      <div class="coupons" data-coupons></div>
+    </div>
+  </section>
+
+  <!-- Menú -->
+  <section class="menu-sec" id="menu" aria-labelledby="menu-t">
+    <div class="wrap">
+      <div class="menu-sec__head">
+        <h2 id="menu-t" class="h1">El menú</h2>
+        <div class="tools">
+          <div class="search"><label for="q" class="sr">Buscar en el menú</label>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="q" type="search" placeholder="Busca pastor, papas, cajeta…" autocomplete="off"></div>
+          <div class="price-f"><label for="pmax">Hasta <output data-pmax-out>$400</output></label><input id="pmax" type="range" min="40" max="400" step="10" value="400"></div>
+          <div class="sel"><label for="sort" class="sr">Ordenar</label>
+            <select id="sort"><option value="rec">Recomendados</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="az">Nombre A–Z</option></select></div>
+        </div>
+      </div>
+      <div class="cats" role="tablist" aria-label="Categorías" data-cats></div>
+      <p class="results" data-results aria-live="polite"></p>
+      <div data-menu></div>
+    </div>
+  </section>
+
+  <!-- Arma la tuya -->
+  <section class="build" id="arma" aria-labelledby="arma-t">
+    <div class="wrap build__in">
+      <div class="build__copy">
+        <h2 id="arma-t" class="h1">Quita lo que no. <em>Ponle lo que sí.</em></h2>
+        <p class="lead">Cada hamburguesa se arma cuando la pides. Quita cualquier ingrediente o súmale extras desde $6; ves el precio antes de agregarla.</p>
+        <ul class="pricelist" data-pricelist></ul>
+        <button class="btn btn--mostaza btn--lg" data-build="clasica">Armar una Clásica</button>
+      </div>
+      <div class="build__visual" aria-hidden="true"><div class="build__disc"></div><div data-exploded></div></div>
+    </div>
+  </section>
+
+  <!-- Cómo pedir -->
+  <section class="how" id="como" aria-labelledby="como-t">
+    <div class="wrap">
+      <h2 id="como-t" class="h1">Cinco pasos y está en el comal.</h2>
+      <ol class="steps">
+        <li class="ticket"><span class="ticket__n">01</span><h3>Elige y personaliza</h3><p>Quita ingredientes, suma extras y escoge tu bebida.</p></li>
+        <li class="ticket"><span class="ticket__n">02</span><h3>Domicilio o sucursal</h3><p>Te llevamos el pedido o pasas por él sin hacer fila.</p></li>
+        <li class="ticket"><span class="ticket__n">03</span><h3>Revisa y usa tu cupón</h3><p>Ves el total completo antes de pagar, envío incluido.</p></li>
+        <li class="ticket"><span class="ticket__n">04</span><h3>Paga como quieras</h3><p>Con tarjeta en línea o en efectivo al recibir.</p></li>
+        <li class="ticket"><span class="ticket__n">05</span><h3>Síguelo en vivo</h3><p>Del comal a tu puerta, estado por estado.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Sucursales -->
+  <section class="stores" id="sucursales" aria-labelledby="suc-t">
+    <div class="wrap">
+      <h2 id="suc-t" class="h1">Tres comales en la ciudad.</h2>
+      <div class="stores__grid" data-stores></div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/shop.js"></script>
+</body>
+</html>

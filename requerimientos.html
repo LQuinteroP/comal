@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trazabilidad de requerimientos · Comal</title>
+<meta name="description" content="Dónde y cómo el sitio de Comal cumple cada requerimiento funcional y no funcional de la propuesta.">
+<meta name="theme-color" content="#F2EBDF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="page-app">
+<div id="site-header"></div>
+<main id="main" class="doc">
+  <div class="wrap">
+    <header class="doc__head">
+      <p class="eyebrow">Ingeniería de Requerimientos · 3NV30 · UPIICSA IPN</p>
+      <h1 class="h1">Trazabilidad de requerimientos.</h1>
+      <p class="lead">Cada requerimiento de la propuesta «Plataforma e-commerce de venta de hamburguesas», con la pantalla donde se cumple y cómo probarlo. Cuentas de prueba: <code>cliente@</code>, <code>sucursal@</code>, <code>reparto@</code> y <code>admin@comal.example</code>, contraseña <code>comal123</code>.</p>
+    </header>
+    <div class="doc__grid">
+      <nav class="toc" aria-label="Contenido"><a href="#rf">Funcionales</a><a href="#rnf">No funcionales</a><a href="#actores">Actores</a><a href="#estados">Máquina de estados</a><a href="#flujo">Realizar pedido</a><a href="#alcance">Fuera de alcance</a></nav>
+      <article class="prose" style="max-width:none">
+        <h2 id="rf">Requerimientos funcionales</h2>
+        <table class="trace"><thead><tr><th>ID</th><th>Requerimiento</th><th>Prioridad</th><th>Cómo se cumple</th><th>Dónde</th></tr></thead><tbody>
+          <tr><td>RF01</td><td>Menú organizado por categorías</td><td><span class="prio prio--Alta">Alta</span></td><td>Pestañas Hamburguesas, Combos, Papas, Bebidas y Postres con conteo; vista agrupada por categoría.</td><td><a href="index.html#menu">Menú</a></td></tr>
+          <tr><td>RF02</td><td>Buscar y filtrar por nombre, categoría o precio</td><td><span class="prio prio--Media">Media</span></td><td>Búsqueda sin acentos, deslizador de precio máximo y orden por precio o nombre.</td><td><a href="index.html#menu">Menú</a></td></tr>
+          <tr><td>RF03</td><td>Registro e inicio de sesión</td><td><span class="prio prio--Alta">Alta</span></td><td>Alta con validación por campo, aceptación del aviso de privacidad y bloqueo tras 5 intentos fallidos.</td><td>Botón «Iniciar sesión»</td></tr>
+          <tr><td>RF04</td><td>Personalizar la hamburguesa</td><td><span class="prio prio--Media">Media</span></td><td>Quitar ingredientes y sumar extras con límite; la ilustración se arma capa por capa y el precio se recalcula.</td><td>Ficha de cualquier hamburguesa</td></tr>
+          <tr><td>RF05</td><td>Agregar, modificar y eliminar del carrito</td><td><span class="prio prio--Alta">Alta</span></td><td>Cantidades, editar personalización, quitar; el carrito persiste entre páginas.</td><td>Carrito lateral y paso 1</td></tr>
+          <tr><td>RF06</td><td>Cupones y promociones vigentes</td><td><span class="prio prio--Media">Media</span></td><td>Valida vigencia, compra mínima, primer pedido y tipo de entrega; si no aplica, continúa sin descuento.</td><td><a href="index.html#promos">Cupones</a> · paso 3</td></tr>
+          <tr><td>RF07</td><td>Domicilio o recolección</td><td><span class="prio prio--Alta">Alta</span></td><td>Domicilio solo en colonias de cobertura de cada sucursal; recolección en sucursales abiertas.</td><td>Paso 2</td></tr>
+          <tr><td>RF08</td><td>Pago con tarjeta o efectivo</td><td><span class="prio prio--Alta">Alta</span></td><td>Pasarela externa simulada (Luhn, vigencia, CVV); rechazo permite reintentar o cambiar a efectivo.</td><td>Paso 4</td></tr>
+          <tr><td>RF09</td><td>Ver el estado del pedido en todo momento</td><td><span class="prio prio--Alta">Alta</span></td><td>Línea de estados en vivo entre pestañas, hora estimada e historial.</td><td><a href="pedido.html">Rastrear pedido</a></td></tr>
+          <tr><td>RF10</td><td>Cancelar antes de la preparación</td><td><span class="prio prio--Media">Media</span></td><td>Disponible solo en «Pendiente de pago» y «Pagado»; con tarjeta registra el reembolso.</td><td>Seguimiento</td></tr>
+          <tr><td>RF11</td><td>Confirmación por correo</td><td><span class="prio prio--Media">Media</span></td><td>Correo HTML de confirmación, salida a reparto y cancelación en una bandeja simulada.</td><td><a href="cuenta.html#correos">Mi cuenta → Correos</a></td></tr>
+          <tr><td>RF12</td><td>Historial y calificación</td><td><span class="prio">Baja</span></td><td>Historial con «Volver a pedir» y calificación de 1 a 5 con comentario en pedidos entregados.</td><td><a href="cuenta.html">Mi cuenta</a></td></tr>
+          <tr><td>RF13</td><td>La sucursal recibe y actualiza pedidos</td><td><span class="prio prio--Alta">Alta</span></td><td>Tablero de cocina con alerta sonora; el repartidor confirma la entrega con el código del cliente.</td><td><a href="sucursal.html">Panel de sucursal</a></td></tr>
+          <tr><td>RF14</td><td>Administrar menú, precios, promociones y reportes</td><td><span class="prio prio--Alta">Alta</span></td><td>Alta y edición de productos, precios y disponibilidad; cupones; sucursales y cobertura; reportes y exportación CSV.</td><td><a href="admin.html">Administración</a></td></tr>
+        </tbody></table>
+
+        <h2 id="rnf">Requerimientos no funcionales</h2>
+        <table class="trace"><thead><tr><th>ID</th><th>Categoría</th><th>Cómo se atiende</th></tr></thead><tbody>
+          <tr><td>RNF01</td><td>Rendimiento</td><td>HTML, CSS y JavaScript sin frameworks; ilustraciones vectoriales en línea, sin imágenes pesadas; fuentes con <code>display=swap</code>. En producción: CDN y caché para sostener 500 usuarios.</td></tr>
+          <tr><td>RNF02</td><td>Disponibilidad</td><td>Sitio estático desplegable en un CDN con 99.9 % de disponibilidad; pausa por sucursal sin tirar el sitio.</td></tr>
+          <tr><td>RNF03</td><td>Seguridad</td><td>Contraseñas con PBKDF2-SHA-256 (120 000 iteraciones) y sal aleatoria; la tarjeta nunca se guarda: solo marca, últimos 4 y folio.</td></tr>
+          <tr><td>RNF04</td><td>Usabilidad</td><td>Pedido completo en 5 pasos: carrito, entrega, resumen y cupón, pago, confirmación.</td></tr>
+          <tr><td>RNF05</td><td>Compatibilidad</td><td>Diseño adaptable de 320 px a escritorio; navegación por teclado, foco visible y movimiento reducido respetado.</td></tr>
+          <tr><td>RNF06</td><td>Privacidad</td><td><a href="privacidad.html">Aviso de privacidad</a> conforme a la LFPDPPP, aviso al entrar, aceptación al registrarse, descarga y eliminación de datos (ARCO).</td></tr>
+        </tbody></table>
+
+        <h2 id="actores">Actores</h2>
+        <ul>
+          <li><b>Visitante:</b> consulta el menú, busca y se registra, sin cuenta.</li>
+          <li><b>Cliente:</b> todo lo del visitante, más pedir, pagar, seguir, cancelar, calificar y consultar su historial.</li>
+          <li><b>Personal de sucursal:</b> recibe pedidos y actualiza su estado en el tablero de cocina.</li>
+          <li><b>Repartidor:</b> recoge pedidos listos y confirma la entrega con el código del cliente.</li>
+          <li><b>Administrador:</b> gestiona menú, precios, promociones, sucursales y reportes.</li>
+          <li><b>Pasarela de pago:</b> sistema externo que aprueba o rechaza el cobro.</li>
+        </ul>
+
+        <h2 id="estados">Máquina de estados del pedido</h2>
+        <p>Las transiciones se validan en el sistema: un pedido no puede saltarse estados ni retroceder.</p>
+        <div class="sm-flow"><span>Pendiente de pago</span><i>→ pago aprobado →</i><span>Pagado</span><i>→ sucursal acepta →</i><span>En preparación</span><i>→ cocina termina →</i><span>Listo</span><i>→ repartidor recoge →</i><span>En camino</span><i>→ confirma entrega →</i><span>Entregado</span></div>
+        <div class="sm-flow"><span>Listo</span><i>→ cliente recoge en sucursal →</i><span>Entregado</span></div>
+        <div class="sm-flow"><span>Pendiente de pago</span><i>→ 3 rechazos o 15 min sin pago →</i><span>Cancelado</span><i>·</i><span>Pagado</span><i>→ cliente cancela, se reembolsa →</i><span>Cancelado</span></div>
+
+        <h2 id="flujo">Caso de uso «Realizar pedido»</h2>
+        <ol>
+          <li>El cliente revisa su carrito y presiona «Realizar pedido».</li>
+          <li>El sistema solicita el tipo de entrega.</li>
+          <li>El cliente elige domicilio o sucursal y, si quiere, aplica un cupón.</li>
+          <li>El sistema muestra el resumen con el total.</li>
+          <li>El cliente elige el método de pago y confirma.</li>
+          <li>La pasarela aprueba el pago.</li>
+          <li>El sistema envía el pedido a la sucursal y muestra el número.</li>
+        </ol>
+        <p><b>Cómo probar los flujos alternos:</b> tarjeta <code>4000 0000 0000 0002</code> para el rechazo; marca un producto como agotado en Administración para ver la indisponibilidad; escribe <code>VERANO25</code> para un cupón vencido.</p>
+
+        <h2 id="alcance">Fuera de alcance</h2>
+        <p>Como marca la propuesta, el sitio no incluye aplicación móvil nativa, programa de lealtad, facturación electrónica, rastreo del repartidor en mapa ni pedidos por teléfono o mostrador.</p>
+        <p class="muted">Esta es una demostración: publicada en Netlify, los datos se comparten entre dispositivos mediante una función del servidor y Netlify Blobs; abierta en local, viven en el almacenamiento del navegador. La pasarela y el correo están simulados. Para producción se conectaría a una base de datos con autenticación en el servidor, una pasarela real y un servicio de correo.</p>
+      </article>
+    </div>
+  </div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/art.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>C.ready.then(() => C.ui.init({ solid: true }));</script>
+</body>
+</html>
